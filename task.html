@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Little Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container todo-container">
+
+        <div class="top-controls">
+            <a href="index.html" class="back-btn">← Home</a>
+            <button id="themeToggle">🌙 Dark Mode</button>
+            <button id="logoutBtn">Logout</button>
+        </div>
+
+        <h1>My Little Planner 💗</h1>
+        <p id="personalGreeting"></p>
+
+        <button id="enableRemindersBtn">
+            🔔 Enable Reminders
+        </button>
+
+        <!-- PAGE 1: ADD TASK -->
+
+        <section id="addTaskPage" class="task-page">
+
+            <h2>What do you need to do? 📝</h2>
+            <p class="page-description">Let's plan your day!</p>
+
+            <div class="task-form">
+
+                <label for="taskInput">Task name</label>
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter your task..."
+                >
+
+                <label for="taskDate">Due date</label>
+                <input type="date" id="taskDate">
+
+                <label for="taskTime">Reminder time</label>
+                <input type="time" id="taskTime" step="60">
+
+                <label for="taskPriority">Task priority</label>
+                <select id="taskPriority">
+                    <option value="Medium">🟡 Medium Priority</option>
+                    <option value="High">🔴 High Priority</option>
+                    <option value="Low">🟢 Low Priority</option>
+                </select>
+
+                <button id="addTaskBtn" class="main-action-btn">
+                    Add Task 💗
+                </button>
+
+                <button id="viewTasksBtn" class="secondary-action-btn">
+                    View My Tasks →
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- PAGE 2: MY TASKS -->
+
+        <section id="myTasksPage" class="task-page" hidden>
+
+            <h2>My Tasks 📋</h2>
+            <p class="page-description">One step at a time ✨</p>
+
+            <button id="addAnotherTaskBtn" class="secondary-action-btn">
+                + Add Another Task
+            </button>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search your tasks..."
+            >
+
+            <div class="dashboard">
+
+                <h2>Your Progress 📊</h2>
+
+                <div class="dashboard-stats">
+
+                    <div class="stat">
+                        <h3 id="totalTasks">0</h3>
+                        <p>Total</p>
+                    </div>
+
+                    <div class="stat">
+                        <h3 id="completedTasks">0</h3>
+                        <p>Completed</p>
+                    </div>
+
+                    <div class="stat">
+                        <h3 id="pendingTasks">0</h3>
+                        <p>Pending</p>
+                    </div>
+
+                </div>
+
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+
+                <p id="progressPercentage">Progress: 0%</p>
+
+            </div>
+
+            <div class="filter-buttons">
+
+                <button onclick="filterTasks('all')">All</button>
+                <button onclick="filterTasks('pending')">Pending</button>
+                <button onclick="filterTasks('completed')">Completed</button>
+
+            </div>
+
+            <p id="taskCount">Total Tasks: 0</p>
+
+            <div id="editTaskForm" class="edit-task-form" hidden>
+
+                <h3>Edit Your Task ✏️</h3>
+
+                <label for="editTaskInput">Task name</label>
+                <input type="text" id="editTaskInput">
+
+                <label for="editTaskDate">Due date</label>
+                <input type="date" id="editTaskDate">
+
+                <label for="editTaskTime">Reminder time</label>
+                <input type="time" id="editTaskTime" step="60">
+
+                <label for="editTaskPriority">Priority</label>
+                <select id="editTaskPriority">
+                    <option value="Medium">🟡 Medium Priority</option>
+                    <option value="High">🔴 High Priority</option>
+                    <option value="Low">🟢 Low Priority</option>
+                </select>
+
+                <button id="saveEditBtn" class="main-action-btn">
+                    Save Changes
+                </button>
+
+                <button id="cancelEditBtn" class="secondary-action-btn">
+                    Cancel
+                </button>
+
+            </div>
+
+            <ul id="taskList"></ul>
+
+            <button id="clearAllBtn" class="clear-all-btn">
+                Clear All
+            </button>
+
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Made with 💗 by Likitha</p>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
