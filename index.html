@@ -1,29 +1,303 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My To-Do List</title>
+    <title>Welcome | My To-Do List</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <div class="container">
-        <h1>My To-Do List</h1>
-        <p>Organize your day ✨</p>
-        <div class="input-area">
-    <input type="text" id="taskInput" placeholder="Enter your task">
-    <button onclick="addTask()">Add</button>
+<div class="welcome-container">
+
+    <!-- WELCOME SCREEN -->
+    <section id="welcomeScreen" class="welcome-screen">
+
+        <div class="welcome-illustration">
+            <span>🌸</span>
+            <span class="planner">📒</span>
+            <span>✨</span>
+            <span>💗</span>
+        </div>
+
+        <h1>My Little Planner</h1>
+
+        <h2>Make today a little more productive!</h2>
+
+        <p>
+            Plan your tasks, stay organised
+            and celebrate little achievements.
+        </p>
+
+        <button class="get-started-btn"
+                onclick="showScreen('chooseScreen')">
+            Get Started →
+        </button>
+
+        <small>A little progress every day ✨</small>
+
+    </section>
+
+
+    <!-- CHOOSE SCREEN -->
+    <section id="chooseScreen" class="app-screen" hidden>
+
+        <h1>Welcome! 💗</h1>
+        <h2>How would you like to continue?</h2>
+
+        <button class="get-started-btn"
+                onclick="showScreen('signupScreen')">
+            Create Account
+        </button>
+
+        <button class="secondary-btn"
+                onclick="showScreen('loginScreen')">
+            Log In
+        </button>
+
+        <button class="guest-btn"
+                onclick="continueAsGuest()">
+            Continue as Guest
+        </button>
+
+        <button class="back-link"
+                onclick="showScreen('welcomeScreen')">
+            ← Back
+        </button>
+
+    </section>
+
+
+    <!-- SIGNUP SCREEN -->
+    <section id="signupScreen" class="app-screen" hidden>
+
+        <h1>Create Account 💗</h1>
+        <p>Let's get your day organised!</p>
+
+        <input type="text" id="signupName"
+               placeholder="Enter your name">
+
+        <input type="email" id="signupEmail"
+               placeholder="Enter your email">
+
+        <input type="password" id="signupPassword"
+               placeholder="Create a password">
+
+        <button class="get-started-btn"
+                onclick="signupUser()">
+            Create Account →
+        </button>
+
+        <button class="back-link"
+                onclick="showScreen('chooseScreen')">
+            ← Back
+        </button>
+
+    </section>
+
+
+    <!-- LOGIN SCREEN -->
+    <section id="loginScreen" class="app-screen" hidden>
+
+        <h1>Welcome Back! 💗</h1>
+        <p>Ready to organise your day?</p>
+
+        <input type="email" id="loginEmail"
+               placeholder="Enter your email">
+
+        <input type="password" id="loginPassword"
+               placeholder="Enter your password">
+
+        <button class="get-started-btn"
+                onclick="loginUser()">
+            Log In →
+        </button>
+
+        <button class="forgot-btn"
+                onclick="forgotPassword()">
+            Forgot Password?
+        </button>
+
+        <button class="back-link"
+                onclick="showScreen('chooseScreen')">
+            ← Back
+        </button>
+
+    </section>
+
 </div>
-<p id="taskCount">Total Tasks: 0</p>
 
-<ul id="taskList"></ul>
-<button onclick="clearAllTasks()">Clear All</button>
-    </div>
-    <footer>
-    <p>Made with 💗 by Likitha</p>
-</footer>
 
-    <script src="script.js"></script>
+<script>
+
+function showScreen(screenId) {
+
+    const screens = [
+        "welcomeScreen",
+        "chooseScreen",
+        "signupScreen",
+        "loginScreen"
+    ];
+
+    screens.forEach(function(id) {
+        document.getElementById(id).hidden = true;
+    });
+
+    document.getElementById(screenId).hidden = false;
+}
+
+function continueAsGuest() {
+
+    localStorage.setItem("visitorName", "Guest");
+
+    window.location.href = "task.html";
+}
+
+</script>
+
+
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    updateProfile,
+    sendPasswordResetEmail
+} from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCd_Ai-g4VqmgjiEfdgo6FXGtHik7zzFRc",
+    authDomain: "likitha-todo-list.firebaseapp.com",
+    projectId: "likitha-todo-list",
+    storageBucket: "likitha-todo-list.firebasestorage.app",
+    messagingSenderId: "398806993937",
+    appId: "1:398806993937:web:c9f75c25f1acb7fd98f5b0"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+
+// SIGN UP
+
+window.signupUser = async function () {
+
+    const name = document.getElementById("signupName").value.trim();
+    const email = document.getElementById("signupEmail").value.trim();
+    const password = document.getElementById("signupPassword").value;
+
+    if (!name || !email || !password) {
+        alert("Please fill in all the fields!");
+        return;
+    }
+
+    try {
+
+        const userCredential =
+            await createUserWithEmailAndPassword(auth, email, password);
+
+        await updateProfile(userCredential.user, {
+            displayName: name
+        });
+
+        localStorage.setItem("visitorName", name);
+
+        alert("Account created successfully! 💗");
+
+        window.location.href = "task.html";
+
+    } catch (error) {
+        alert(error.message);
+    }
+};
+
+
+// LOGIN
+
+window.loginUser = async function () {
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    if (!email || !password) {
+        alert("Please enter your email and password!");
+        return;
+    }
+
+    try {
+
+        const userCredential =
+            await signInWithEmailAndPassword(auth, email, password);
+
+        const user = userCredential.user;
+        const name = user.displayName || user.email.split("@")[0];
+
+        localStorage.setItem("visitorName", name);
+
+        alert("Login successful! 💗");
+
+        window.location.href = "task.html";
+
+    } catch (error) {
+
+        let message = "Something went wrong. Please try again.";
+
+        if (
+            error.code === "auth/invalid-credential" ||
+            error.code === "auth/wrong-password" ||
+            error.code === "auth/user-not-found"
+        ) {
+            message = "Incorrect email or password. Please try again!";
+        }
+
+        else if (error.code === "auth/invalid-email") {
+            message = "Please enter a valid email address!";
+        }
+
+        else if (error.code === "auth/too-many-requests") {
+            message = "Too many attempts. Please try again later.";
+        }
+
+        else if (error.code === "auth/network-request-failed") {
+            message = "Please check your internet connection!";
+        }
+
+        alert("Login Failed! ❌\n" + message);
+    }
+};
+
+
+// FORGOT PASSWORD
+
+window.forgotPassword = async function () {
+
+    const email = document.getElementById("loginEmail").value.trim();
+
+    if (!email) {
+        alert("Please enter your registered email first!");
+        return;
+    }
+
+    try {
+
+        await sendPasswordResetEmail(auth, email);
+
+        alert("Password reset email sent! Please check your inbox. 💗");
+
+    } catch (error) {
+        alert("Could not send reset email: " + error.message);
+    }
+};
+
+</script>
+
 </body>
 </html>
